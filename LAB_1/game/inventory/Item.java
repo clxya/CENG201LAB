@@ -6,13 +6,13 @@ package game.inventory;
  */
 public class Item {
 
-    // 1. En az yetki prensibi gereği alanlar private
+    
     private String name;
     private String genre;
     private int stockCount;
     private String serialCode;
 
-    // 2. Her şeyi başlatan public constructor
+    // public constructor
     public Item(String name, String genre, int stockCount, String serialCode) {
         this.name = name;
         this.genre = genre;
@@ -20,7 +20,7 @@ public class Item {
         this.serialCode = serialCode;
     }
 
-    // 3. İsim, tür ve stok için public getter'lar (SerialCode için yok!)
+    // getters
     public String getName() {
         return name;
     }
@@ -33,23 +33,20 @@ public class Item {
         return stockCount;
     }
 
-    /**
-     * Paket içi (Package-private): Yalnızca game.game.inventory paketinden erişilebilir.
-     * Dış dünyadan gizlidir. Envanter denetimi (audit) için kullanılır.
-     */
+    
     String getSerialCode() {
         return serialCode;
     }
 
     /**
-     * Private yardımcı metot: Yalnızca sınıfın kendi içinden çağrılır.
+     * Private method
      */
     private boolean isAvailable(int quantity) {
         return stockCount >= quantity;
     }
 
     /**
-     * Stok düşme işlemi. Yeterli stok varsa azaltır, yoksa uyarı verir.
+     * stock down
      */
     public void sell(int quantity) {
         if (isAvailable(quantity)) {
